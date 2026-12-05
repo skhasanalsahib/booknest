@@ -5,7 +5,7 @@ library. The librarian signs in to manage books, members, loans, returns, and ov
 fines. Built as a 4th-semester software development project with a real Postgres
 database and a live deployment.
 
-**Status:** Phase 1 foundation — authenticated app shell, login/logout, database
+**Status:** Phase 1 complete — theme, responsive app shell, login/logout, database
 schema and seed, and live dashboard summary counts. Feature modules start in Phase 2.
 
 ## Features

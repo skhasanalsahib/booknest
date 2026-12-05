@@ -94,5 +94,8 @@ npm run start    # run the production build
 
 - Phase 0: complete — plans, requirements, database, architecture, test cases,
   README, and environment example committed.
-- Phase 1: in progress — theme, app shell, auth, schema/seed, dashboard.
+- Phase 1: complete — warm theme and font, responsive app shell, Supabase
+  auth/proxy/login/logout, schema + RLS + RPCs + seed, and live dashboard counts.
+- Verified: `npm run lint`, `npm run build`, and production smoke test (redirect to
+  login) pass. Supabase-backed flows still need the owner's project keys.
 - Next: Books module (catalogue CRUD, search, delete guard) — not started.
