@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Library } from "lucide-react";
+import { ActiveLoansPreview } from "@/components/dashboard/active-loans-preview";
+import { CollectionHealth } from "@/components/dashboard/collection-health";
+import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
+import { GetStarted } from "@/components/dashboard/get-started";
+import { NeedsAttention } from "@/components/dashboard/needs-attention";
+import { QuickActions } from "@/components/dashboard/quick-actions";
 import { SummaryCards } from "@/components/dashboard/summary-cards";
-import { SummaryCardsSkeleton } from "@/components/dashboard/summary-cards-skeleton";
-import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
-import { getDashboardCounts } from "@/lib/data/dashboard";
+import { getDashboardOverview } from "@/lib/data/dashboard";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -22,12 +24,12 @@ export default function DashboardPage() {
           Today at a glance
         </h2>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
-          Live counts from the catalogue, active loans, overdue items, and member
-          records.
+          Live counts, urgent overdue items, recent activity, and collection
+          health in one place.
         </p>
       </section>
 
-      <Suspense fallback={<SummaryCardsSkeleton />}>
+      <Suspense fallback={<DashboardSkeleton />}>
         <DashboardSummary />
       </Suspense>
     </div>
@@ -35,22 +37,38 @@ export default function DashboardPage() {
 }
 
 async function DashboardSummary() {
-  const counts = await getDashboardCounts();
-  const isEmpty = counts.totalBooks === 0 && counts.totalMembers === 0;
+  const overview = await getDashboardOverview();
+  const isEmpty =
+    overview.counts.totalBooks === 0 && overview.counts.totalMembers === 0;
 
   return (
     <div className="space-y-6">
-      <SummaryCards counts={counts} />
+      <SummaryCards counts={overview.counts} />
 
       {isEmpty ? (
-        <Card>
-          <EmptyState
-            icon={<Library aria-hidden="true" />}
-            title="Library is empty"
-            description="Run the seed file or add your first book and member in the next phase. Counts will appear here automatically."
-          />
-        </Card>
-      ) : null}
+        <>
+          <GetStarted />
+          <QuickActions />
+        </>
+      ) : (
+        <>
+          <QuickActions />
+
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <NeedsAttention
+              issues={overview.overdueIssues}
+              totalOverdue={overview.counts.overdueBooks}
+            />
+            <CollectionHealth
+              availableCopies={overview.availableCopies}
+              issuedCopies={overview.issuedCopies}
+              categories={overview.categories}
+            />
+          </div>
+
+          <ActiveLoansPreview issues={overview.activeIssues} />
+        </>
+      )}
     </div>
   );
 }

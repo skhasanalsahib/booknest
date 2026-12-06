@@ -56,7 +56,7 @@ export function SummaryCards({ counts }: { counts: DashboardCounts }) {
                 <p className="text-sm font-medium text-muted">{card.label}</p>
                 <p
                   className={cn(
-                    "mt-2 text-3xl font-semibold tracking-tight",
+                    "mt-2 text-3xl font-semibold tracking-tight tabular-nums",
                     card.danger && card.value > 0
                       ? "text-danger"
                       : "text-ink",
