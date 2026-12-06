@@ -35,7 +35,7 @@ export async function login(
   } catch {
     return {
       error:
-        "Supabase is not configured. Add the project URL and anon key to .env.local, then restart the app.",
+        "Supabase is not configured. Add the project URL and public key (anon or publishable) to .env.local, then restart the app.",
       email,
     };
   }

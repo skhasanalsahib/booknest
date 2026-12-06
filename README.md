@@ -54,7 +54,8 @@ npm install
 ### 2. Create the Supabase project
 
 1. Create a project at https://supabase.com.
-2. Open **Project Settings → API** and copy the project URL and the `anon` public key.
+2. Open **Project Settings → API** and copy the base project URL and the public key.
+   Older dashboards call it `anon`; newer dashboards call it `publishable`.
 3. Copy `.env.example` to `.env.local` and fill both values:
 
 ```bash
@@ -63,9 +64,16 @@ cp .env.example .env.local
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+
+# Older dashboard name:
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+
+# Newer dashboard name (use instead of the line above):
+# NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
+Set one key variable. Use the base URL only, not `/rest/v1`. The bare URL showing
+`{"error":"requested path is invalid"}` in a browser is normal.
 Never put the service-role key in this file or any `NEXT_PUBLIC_` variable.
 
 ### 3. Create the database
@@ -127,8 +135,8 @@ proxy.ts              Session refresh and auth redirects (Next.js 16)
 ## Deployment
 
 1. Import the repository into Vercel.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the Vercel
-   project settings.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and either `NEXT_PUBLIC_SUPABASE_ANON_KEY` or
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the Vercel project settings.
 3. Deploy with the default Next.js build settings.
 
 The Supabase project and Vercel project are managed by the team, not by the codebase.

@@ -8,7 +8,10 @@ never creates or changes Supabase resources.
 1. Sign in at https://supabase.com and create a new project.
 2. Wait until the database is ready.
 3. Open **Project Settings → API**.
-4. Copy the **Project URL** and the **anon / public** key.
+4. Copy the **Project URL** (the base URL ending in `.supabase.co`, not a path such as
+   `/rest/v1`) and the public key.
+5. The public key is called **anon public** on older dashboards and **publishable** on
+   newer dashboards. Both work. The app accepts either environment variable name.
 
 ## 2. Configure local environment
 
@@ -16,10 +19,22 @@ Create `.env.local` in the repository root (copy `.env.example`):
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+
+# Older dashboard name:
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+
+# Newer dashboard name (use this instead of the line above):
+# NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-Do not add the service-role key to this file. It must not reach the browser.
+Set one key variable, not both. Do not add the service-role key to this file. It must
+not reach the browser.
+
+Restart `npm run dev` after changing `.env.local`.
+
+> Visiting the bare project URL in a browser shows
+> `{"error":"requested path is invalid"}`. That is normal for Supabase; it is still
+> the correct base URL for the app.
 
 ## 3. Run the schema
 
@@ -80,7 +95,8 @@ npm run dev
 1. Import the repository into Vercel.
 2. Add the same two variables in **Project → Settings → Environment Variables**:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` **or**
+     `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 3. Deploy with the default Next.js settings.
 4. Visit the deployed URL and repeat the login check.
 
@@ -88,8 +104,10 @@ npm run dev
 
 | Symptom | Check |
 | --- | --- |
-| "Supabase is not configured" | `.env.local` exists, names are exact, restart `npm run dev`. |
+| "Supabase is not configured" | `.env.local` exists, key variable is filled, then restart `npm run dev`. |
+| Project URL returns `requested path is invalid` | Normal at the bare URL. Use it as-is, without `/rest/v1` or another path. |
 | Dashboard error after login | Schema was run; RLS is enabled; user is signed in. |
 | Login says incorrect credentials | User exists in **Authentication → Users** and is confirmed. |
 | Counts are zero | Run `supabase/seed.sql`, or add data in the next phase. |
-| RLS permission error | The request has no session, or the policies were not created. Re-run the schema on a fresh project. |
+| `permission denied for table ...` | Expected without a signed-in session. RLS and grants are working. |
+| RLS permission error while signed in | Confirm the schema completed without errors, then re-run on a fresh project. |

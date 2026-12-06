@@ -8,7 +8,7 @@ flowchart LR
     V -->|proxy.ts session check| SA[Supabase Auth]
     V -->|Server Components<br/>Server Actions<br/>lib/data| DB[(Supabase Postgres)]
     DB -->|RLS + functions| DB
-    V -->|anon key over HTTPS| SA
+    V -->|public key over HTTPS| SA
 ```
 
 - **Next.js on Vercel** renders the UI, runs server actions, and keeps the browser
@@ -18,8 +18,9 @@ flowchart LR
   the business rules even if someone bypasses the UI.
 - **Vercel** hosts the production build. Supabase hosts the database and auth.
 
-Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are available to
-the browser. The service-role key is not used by this project.
+Only `NEXT_PUBLIC_SUPABASE_URL` and the public key (either
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) are
+available to the browser. The service-role key is not used by this project.
 
 ## 2. Rendering and Data Flow
 
@@ -34,7 +35,7 @@ the browser. The service-role key is not used by this project.
   the server and return clear error messages.
 - `lib/supabase/server.ts` creates a fresh SSR client for each request with the
   request cookies. `lib/supabase/client.ts` is available for future browser-side
-  interactions and uses the anon key.
+  interactions and uses the public key.
 - With Cache Components enabled, request-time reads sit behind Suspense boundaries.
   The dashboard summary streams in with a skeleton; the shell has its own fallback.
 

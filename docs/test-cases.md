@@ -27,8 +27,8 @@ the app once the relevant module exists.
 | TC-19 | Delete book with active loan | Delete a book referenced by an active issue. | Delete is rejected by the foreign key; app shows a clear message. | Not run |
 | TC-20 | Delete member with active loan | Delete a member referenced by an active issue. | Delete is rejected by the foreign key; app shows a clear message. | Not run |
 | TC-21 | Overdue count | Have 2 active loans past due and 1 active loan due today. | Dashboard counts 2 overdue; the due-today loan is not overdue. | Not run |
-| TC-22 | RLS blocks anonymous reads | Using the anon key without a session, select from `books`, `members`, `issues`. | All queries return no rows. | Not run |
-| TC-23 | RLS blocks anonymous RPC | Using the anon key without a session, call `issue_book`. | Call fails because execution is not granted to anon / no authenticated user. | Not run |
+| TC-22 | RLS blocks anonymous reads | Using the public key without a session, select from `books`, `members`, `issues`. | Queries are rejected with permission denied; no rows are exposed. | Not run |
+| TC-23 | RLS blocks anonymous RPC | Using the public key without a session, call `issue_book`. | Call fails because execution is not granted to anon / no authenticated user. | Not run |
 | TC-24 | Date and money format | Open a screen that shows a date and a fine. | Date is `DD MMM YYYY`; money uses Tk (`৳`). | Not run |
 | TC-25 | Mobile navigation | Open the app at 360 px width and tap the menu button. | Sidebar opens as an overlay; backdrop and close button work; choosing a link closes it. | Not run |
 | TC-26 | Empty and loading states | Throttle the network and open Dashboard; then view an empty list module. | Skeleton appears while counts load; lists show a useful empty state. | Not run |

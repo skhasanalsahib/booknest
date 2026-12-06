@@ -79,7 +79,8 @@ npm run start    # run the production build
 - Theme: warm cream background, white rounded cards, deep brown/amber accent,
   red only for overdue, amber "Issued" and teal "Returned" pills.
 - Enforce business rules in Postgres, not only in the UI.
-- Only the Supabase anon key may reach the browser. Never expose the service-role key.
+- Only the Supabase public key (anon or publishable) may reach the browser. Never
+  expose the service-role key. The app accepts either env variable name.
 
 ## Git and Security Rules
 

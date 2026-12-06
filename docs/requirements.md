@@ -70,7 +70,7 @@ managed by the librarian.
 | ID | Requirement |
 | --- | --- |
 | NFR-01 | Security: RLS is enabled on every table; only authenticated users can read or write data. |
-| NFR-02 | Secrets: only the anon key is used in the browser. The service-role key is never committed or shipped. |
+| NFR-02 | Secrets: only the public key (anon or publishable) is used in the browser. The service-role key is never committed or shipped. |
 | NFR-03 | Integrity: ISBN/member code uniqueness, foreign keys, copy-count checks, and issue/return transactions are enforced by Postgres. |
 | NFR-04 | Usability: forms have visible labels and clear success/error messages; keyboard focus is always visible. |
 | NFR-05 | Accessibility: colour contrast is sufficient, status is not conveyed by colour alone, and icons have accessible names. |
