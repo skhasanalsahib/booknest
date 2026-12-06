@@ -24,7 +24,7 @@ All tables are in the `public` schema.
 | --- | --- | --- | --- |
 | `id` | `uuid` | no | PK, default `gen_random_uuid()` |
 | `title` | `text` | no | Trimmed title, not empty |
-| `author` | `text` | no | Trimmed author, not empty |
+| `author` | `text` | no | One or more authors, comma-separated; not empty |
 | `isbn` | `text` | no | Unique |
 | `category` | `text` | no | Trimmed category, not empty |
 | `total_copies` | `integer` | no | `>= 0` |
@@ -200,9 +200,9 @@ The seed file is for development and demonstrations only.
 
 Foreign keys use `on delete restrict`. Therefore:
 
-- A book with an active loan cannot be deleted.
-- A member with an active loan cannot be deleted.
-- Returned-loan history also blocks deletion, preserving the audit trail.
+- A book with loan history cannot be deleted.
+- A member with loan history cannot be deleted.
+- This includes active and returned loans, preserving the audit trail.
 
 The Books and Members modules must explain this to the librarian with a clear error
 message instead of silently failing.

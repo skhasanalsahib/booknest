@@ -5,18 +5,19 @@ library. The librarian signs in to manage books, members, loans, returns, and ov
 fines. Built as a 4th-semester software development project with a real Postgres
 database and a live deployment.
 
-**Status:** Phase 2 complete — theme, responsive app shell, login/logout, database
-schema and seed, live dashboard counts, and the Books catalogue. Members, Issue/Return,
-and Overdue modules are next.
+**Status:** Build complete — all planned modules built: auth, dashboard, Books,
+Members, Issue/Return, and Overdue. Lint, typecheck, build, unauthenticated redirects,
+and anonymous RLS checks pass. Authenticated live test runs and Vercel deployment
+remain with the owner.
 
 ## Features
 
-Planned final scope:
+Scope:
 
 - Login and logout for the librarian.
-- Dashboard with total books, issued books, overdue books, and total members.
-- Books catalogue with unique ISBN and copy tracking.
-- Members directory with unique member codes.
+- Dashboard with live counts, quick actions, overdue attention, recent loans, and collection health.
+- Books catalogue with unique ISBN, multiple authors, and copy tracking.
+- Members directory with unique member codes and contact details.
 - Issue and return workflow with a 14-day loan period.
 - Overdue list with days late, fine amount, and inline return.
 - Responsive sidebar and header with quick actions.
@@ -29,8 +30,9 @@ Planned final scope:
 - A member can have at most 3 active loans.
 - A book cannot be issued when no copies are available.
 - Issuing subtracts one available copy; returning adds one back.
-- A book or member with an active loan cannot be deleted.
+- A book or member with loan history cannot be deleted.
 - ISBN and member code are unique.
+- A book may have multiple authors, entered as a comma-separated list.
 - Currency is Tk (`৳`); dates display as `DD MMM YYYY`.
 
 These rules are enforced in Postgres constraints, RLS, and the `issue_book` /
@@ -109,10 +111,10 @@ account created in Supabase.
 
 ```txt
 app/                  App Router pages, login, authenticated route group
-components/           Layout, dashboard, books, and UI components
+components/           Layout, dashboard, books, members, and UI components
 lib/supabase/         Browser, server, and proxy Supabase clients
 lib/data/             All database and auth reads
-lib/actions/          Server actions (auth and books)
+lib/actions/          Server actions (auth, books, members)
 supabase/             Migration SQL and seed data
 docs/                 Requirements, database, architecture, tests, setup
 proxy.ts              Session refresh and auth redirects (Next.js 16)
@@ -141,5 +143,8 @@ proxy.ts              Session refresh and auth redirects (Next.js 16)
 2. Add `NEXT_PUBLIC_SUPABASE_URL` and either `NEXT_PUBLIC_SUPABASE_ANON_KEY` or
    `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the Vercel project settings.
 3. Deploy with the default Next.js build settings.
+4. Open the deployed `/login`, sign in, and confirm the dashboard and seeded Books,
+   Members, Issues, and Overdue screens load. Sign out and confirm `/dashboard`
+   redirects back to `/login`.
 
 The Supabase project and Vercel project are managed by the team, not by the codebase.

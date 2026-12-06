@@ -91,10 +91,18 @@ npm run dev
 2. You should be redirected to `/login`.
 3. Sign in with the librarian account.
 4. The dashboard should show the seed counts (51 total copies, 5 issued, 3 overdue,
-   10 members).
+   10 members), quick actions, the top overdue loans, recent loans, and collection
+   health.
 5. Open **Books**. The seeded catalogue should appear. Try a search, then add, edit,
-   and delete a test book.
-6. Sign out and confirm you return to `/login`.
+   and delete a test book. Add a book with two comma-separated authors.
+6. Open **Members**. The seeded directory should appear. Try a search, then add, edit,
+   and delete a test member. A member with loan history should refuse deletion.
+7. Open **Issue/Return**. Issue an available book to an eligible member; confirm the
+   due date is 14 days out and the copy count drops. Return an active loan; confirm
+   the copy is restored and any late fine appears.
+8. Open **Overdue**. Seeded overdue loans should show days late and fines. Return one
+   inline and confirm the row disappears while the success notice stays on the page.
+9. Sign out and confirm you return to `/login`.
 
 ## 8. Deploy to Vercel
 
@@ -104,7 +112,9 @@ npm run dev
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` **or**
      `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 3. Deploy with the default Next.js settings.
-4. Visit the deployed URL and repeat the login check.
+4. Visit the deployed `/login`, sign in, and check the dashboard plus Books, Members,
+   Issue/Return, and Overdue.
+5. Sign out and confirm `/dashboard` redirects to `/login`.
 
 ## Troubleshooting
 

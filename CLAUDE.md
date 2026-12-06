@@ -24,8 +24,10 @@ Suspense boundary.
 - A member may have at most 3 active loans (`return_date is null`).
 - A book cannot be issued when `available_copies = 0`.
 - Issuing subtracts one available copy; returning adds one back.
-- A book or member with an active loan cannot be deleted.
+- A book or member with loan history cannot be deleted.
 - ISBN and member code are unique.
+- A book may have one or more authors. They are stored as one comma-separated
+  display string because the app does not browse by author.
 - Currency is Tk (`৳`). Dates display as `DD MMM YYYY`.
 - Issue and return must be atomic database functions, not multi-step UI writes.
 
@@ -35,20 +37,24 @@ Suspense boundary.
 app/
   login/              public login page and its server action form
   (app)/              authenticated route group
-    dashboard/        summary cards (Phase 1)
+    dashboard/        overview with counts, actions, attention, and health
     books/            Books list, search, add, and edit (Phase 2)
-    members/          Members module (next phase)
-    issues/           Issue / Return module (next phase)
-    overdue/          Overdue list (next phase)
+    members/          Members list, search, add, and edit (Phase 3)
+    issues/           Issue / Return desk (Phase 4)
+    overdue/          Overdue loans with inline return (Phase 5)
 components/
   layout/             sidebar, header, app shell
-  dashboard/          dashboard-only components
+  dashboard/          summary, quick actions, attention, health, loan preview
   books/              book list, search, form, delete controls
+  members/            member list, search, form, delete controls
+  issues/             issue form, active-loan list, return controls
+  overdue/            overdue summary and loading skeleton
   ui/                 small reusable primitives
 lib/
   supabase/           browser, server, and proxy clients only
-  data/               all database queries and auth reads
-  actions/            server actions
+  data/               all database queries, auth reads, shared issue helpers
+  actions/            server actions (auth, books, members, issues)
+  format.ts           date and currency display helpers
 supabase/
   migrations/         SQL schema, RLS, and RPC functions
   seed.sql            development sample data
@@ -99,6 +105,17 @@ npm run start    # run the production build
 - Phase 1: complete — warm theme and font, responsive app shell, Supabase
   auth/proxy/login/logout, schema + RLS + RPCs + seed, and live dashboard counts.
 - Phase 2: complete — Books catalogue with search, add, edit, delete guard, copy
-  counts, and the `002_book_copies.sql` trigger. Members module is next.
-- Verified: `npm run lint` and `npm run build` pass. The owner verified login. The
-  owner should run migration 002 and exercise the Books flows live.
+  counts, multiple authors, and the `002_book_copies.sql` trigger.
+- Phase 3: complete — Members directory with search, add, edit, and delete guard.
+- Phase 4: complete — Issue/Return desk with an availability-aware issue form, member
+  loan limits, active-loan list, return with automatic fine, and success feedback.
+- Phase 5: complete — Overdue list with days late, current fine, affected-member and
+  outstanding-fine summary, inline return, and an all-clear empty state.
+- Dashboard overview: counts plus quick actions, top overdue loans, latest active
+  loans, collection health, and a first-run setup panel.
+- Verified: `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass. Protected
+  routes redirect to `/login` without a session; anonymous reads and `issue_book`
+  calls are denied by RLS/grants; Supabase public sign-up is disabled. The owner
+  verified login and the Books flows live.
+- Next: owner should run migration 002 if not already done, exercise Members,
+  Issue/Return, Overdue, and dashboard live, then deploy to Vercel.

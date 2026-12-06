@@ -47,8 +47,8 @@ managed by the librarian.
 | FR-01 | The librarian can sign in with email and password through Supabase Auth. |
 | FR-02 | The librarian can sign out. The session is cleared and the login page is shown. |
 | FR-03 | Unauthenticated visitors are redirected to `/login`; authenticated visitors to `/login` are redirected to `/dashboard`. |
-| FR-04 | The dashboard shows the total number of book copies, active loans, overdue loans, and members. |
-| FR-05 | The librarian can add, edit, view, search, and delete books. ISBN is unique. |
+| FR-04 | The dashboard shows the total number of book copies, active loans, overdue loans, and members, plus quick actions, top overdue loans, recent active loans, and collection health. |
+| FR-05 | The librarian can add, edit, view, search, and delete books. ISBN is unique, and a book may have multiple authors. |
 | FR-06 | The librarian can add, edit, view, search, and delete members. Member code is unique. |
 | FR-07 | The librarian can issue an available book to a member who has fewer than 3 active loans. |
 | FR-08 | The issue due date is automatically 14 days after the issue date. |
@@ -56,7 +56,7 @@ managed by the librarian.
 | FR-10 | The librarian can return an active loan. This records the return date and restores one available copy. |
 | FR-11 | A late return incurs a fine of 5 Tk per day after the due date; an on-time return has a fine of 0 Tk. |
 | FR-12 | A book with zero available copies cannot be issued. |
-| FR-13 | A book or member with an active loan cannot be deleted. |
+| FR-13 | A book or member with loan history cannot be deleted. |
 | FR-14 | The librarian can see overdue loans, the days late, and the current fine amount. |
 | FR-15 | Active loans are labelled "Issued" (amber); completed loans are labelled "Returned" (teal). |
 | FR-16 | Dates are displayed as `DD MMM YYYY`; amounts are displayed in Tk (`৳`). |
@@ -119,7 +119,7 @@ managed by the librarian.
 
 1. The librarian adds or edits a book or member.
 2. The server validates required fields, unique ISBN/member code, and copy counts.
-3. The librarian may delete a record only when it has no active loan.
+3. The librarian may delete a record only when it has no loan history.
 
 ## 7. Assumptions
 
