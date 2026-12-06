@@ -35,6 +35,22 @@ export type DashboardCounts = {
   totalMembers: number;
 };
 
+export type BookFormField =
+  | "title"
+  | "author"
+  | "isbn"
+  | "category"
+  | "total_copies";
+
+export type BookFormState = {
+  error?: string;
+  fieldErrors?: Partial<Record<BookFormField, string>>;
+};
+
+export type DeleteBookState = {
+  error?: string;
+};
+
 export type CurrentUser = {
   id: string;
   email: string;
