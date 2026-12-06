@@ -4,3 +4,7 @@ export const UUID_PATTERN =
 export function isUuid(value: string): boolean {
   return UUID_PATTERN.test(value);
 }
+
+export function isValidEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}

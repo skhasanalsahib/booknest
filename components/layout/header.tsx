@@ -34,7 +34,7 @@ const QUICK_ACTIONS: QuickAction[] = [
   },
   { href: "/books/new", label: "Add Book", icon: BookPlus, variant: "secondary" },
   {
-    href: "/members?new=1",
+    href: "/members/new",
     label: "Add Member",
     icon: UserPlus,
     variant: "secondary",
