@@ -31,8 +31,8 @@ available to the browser. The service-role key is not used by this project.
   data reads also require a user.
 - Server Components fetch data through `lib/data/`. They never call Supabase from a
   presentational component.
-- Server Actions handle login, logout, and future mutations. They validate input on
-  the server and return clear error messages.
+- Server Actions handle login, logout, and book mutations. They validate input on the
+  server and return clear error messages.
 - `lib/supabase/server.ts` creates a fresh SSR client for each request with the
   request cookies. `lib/supabase/client.ts` is available for future browser-side
   interactions and uses the public key.
@@ -53,7 +53,10 @@ app/
   (app)/
     layout.tsx               authenticated shell + user/overdue read
     dashboard/page.tsx       summary cards
-    books/page.tsx           placeholder for next phase
+    books/
+      page.tsx               catalogue list, search, and flash messages
+      new/page.tsx           add-book form
+      [id]/edit/page.tsx     edit-book form
     members/page.tsx         placeholder for next phase
     issues/page.tsx          placeholder for next phase
     overdue/page.tsx         placeholder for next phase
@@ -61,14 +64,17 @@ app/
 components/
   layout/                    app shell, sidebar, header
   dashboard/                 summary cards + skeleton
-  ui/                        button, card, badge, empty state, skeleton
+  books/                     book list, search, form, delete button, skeletons
+  ui/                        button, card, badge, empty state, skeleton, field, notice
 lib/
   supabase/                  config, browser client, server client, proxy client
-  data/                      auth + dashboard queries
-  actions/                   login and logout server actions
+  data/                      auth, dashboard, and books queries
+  actions/                   auth and books server actions
+  validation.ts              shared UUID validation
   types.ts                   shared row/count/form types
 supabase/
   migrations/001_schema.sql  tables, constraints, indexes, RLS, RPCs
+  migrations/002_book_copies.sql  total-copies trigger
   seed.sql                   demo data
 docs/                        planning and operating documents
 ```
@@ -162,20 +168,35 @@ sequenceDiagram
     end
 ```
 
-## 7. Security Model
+## 7. Books Module Flow
+
+- `/books` reads the catalogue through `getBooks(query)` and renders a responsive
+  list. Search is a plain GET form, so it works without JavaScript and remains
+  shareable through the `q` parameter.
+- `/books/new` and `/books/[id]/edit` use one client form. Server Actions validate all
+  fields, normalize the ISBN, and return field-level errors through `useActionState`.
+- Creating a book sets `available_copies = total_copies`. Editing total copies relies
+  on the `002` trigger to preserve active loans and reject impossible values.
+- Deleting a book uses the foreign-key restriction as the guard. If loan history
+  exists, the action returns a clear message instead of deleting.
+- Successful mutations revalidate `/books` and `/dashboard`, then redirect with a
+  success message.
+
+## 8. Security Model
 
 - RLS is enabled on every table; authenticated users have full library access, while
   `anon` has none.
 - The proxy redirect is an optimistic check for a good user experience, not the only
   authorization layer. Server Components and Server Actions re-check the session.
-- All mutations that affect rules go through Postgres functions. The UI cannot mark a
-  loan returned without also computing the fine and restoring the copy.
+- Mutations that affect rules go through Postgres functions or triggers. The UI
+  cannot mark a loan returned without computing the fine and restoring the copy, and
+  it cannot set total copies below active loans.
 - Deleting books/members is blocked by foreign keys when loan history exists.
 - Secrets stay in `.env.local` (local) and Vercel environment variables (production).
 
-## 8. Deployment
+## 9. Deployment
 
-1. Run the SQL migration and seed in Supabase.
+1. Run the SQL migrations (`001`, then `002`) and seed in Supabase.
 2. Create the librarian account manually in Supabase Auth.
 3. Import the repository into Vercel.
 4. Set the two public Supabase environment variables in Vercel.

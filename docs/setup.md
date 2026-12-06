@@ -43,9 +43,13 @@ Restart `npm run dev` after changing `.env.local`.
 3. Click **Run** (or press Ctrl/Cmd + Enter).
 4. Confirm there are no errors. This creates `books`, `members`, `issues`, the
    indexes, RLS policies, and the `issue_book` / `return_book` functions.
+5. Open a new query, paste `supabase/migrations/002_book_copies.sql`, and run it.
+   This adds the trigger that keeps `available_copies` correct when total copies
+   change.
 
-Run this file once on a fresh project. It does not drop existing tables, so re-running
-it after a partial failure may produce "already exists" errors.
+Run these files on a fresh project. `001_schema.sql` does not drop existing tables, so
+re-running it after a partial failure may produce "already exists" errors. If your
+project already ran `001_schema.sql`, run only `002_book_copies.sql`.
 
 ## 4. Load sample data (optional but recommended)
 
@@ -88,7 +92,9 @@ npm run dev
 3. Sign in with the librarian account.
 4. The dashboard should show the seed counts (51 total copies, 5 issued, 3 overdue,
    10 members).
-5. Sign out and confirm you return to `/login`.
+5. Open **Books**. The seeded catalogue should appear. Try a search, then add, edit,
+   and delete a test book.
+6. Sign out and confirm you return to `/login`.
 
 ## 8. Deploy to Vercel
 
@@ -108,6 +114,7 @@ npm run dev
 | Project URL returns `requested path is invalid` | Normal at the bare URL. Use it as-is, without `/rest/v1` or another path. |
 | Dashboard error after login | Schema was run; RLS is enabled; user is signed in. |
 | Login says incorrect credentials | User exists in **Authentication → Users** and is confirmed. |
-| Counts are zero | Run `supabase/seed.sql`, or add data in the next phase. |
+| Counts are zero | Run `supabase/seed.sql`, or add books and members in the app. |
+| Editing total copies fails | Run `002_book_copies.sql`; total cannot be lower than active loans. |
 | `permission denied for table ...` | Expected without a signed-in session. RLS and grants are working. |
 | RLS permission error while signed in | Confirm the schema completed without errors, then re-run on a fresh project. |

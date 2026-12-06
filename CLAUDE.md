@@ -36,13 +36,14 @@ app/
   login/              public login page and its server action form
   (app)/              authenticated route group
     dashboard/        summary cards (Phase 1)
-    books/            Books module (next phase)
+    books/            Books list, search, add, and edit (Phase 2)
     members/          Members module (next phase)
     issues/           Issue / Return module (next phase)
     overdue/          Overdue list (next phase)
 components/
   layout/             sidebar, header, app shell
   dashboard/          dashboard-only components
+  books/              book list, search, form, delete controls
   ui/                 small reusable primitives
 lib/
   supabase/           browser, server, and proxy clients only
@@ -97,6 +98,7 @@ npm run start    # run the production build
   README, and environment example committed.
 - Phase 1: complete — warm theme and font, responsive app shell, Supabase
   auth/proxy/login/logout, schema + RLS + RPCs + seed, and live dashboard counts.
-- Verified: `npm run lint`, `npm run build`, and production smoke test (redirect to
-  login) pass. Supabase-backed flows still need the owner's project keys.
-- Next: Books module (catalogue CRUD, search, delete guard) — not started.
+- Phase 2: complete — Books catalogue with search, add, edit, delete guard, copy
+  counts, and the `002_book_copies.sql` trigger. Members module is next.
+- Verified: `npm run lint` and `npm run build` pass. The owner verified login. The
+  owner should run migration 002 and exercise the Books flows live.

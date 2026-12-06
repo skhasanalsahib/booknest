@@ -34,3 +34,10 @@ the app once the relevant module exists.
 | TC-26 | Empty and loading states | Throttle the network and open Dashboard; then view an empty list module. | Skeleton appears while counts load; lists show a useful empty state. | Not run |
 | TC-27 | Accessibility basics | Tab through login, sidebar, header, and cards. | Focus is always visible; form fields have labels; icon buttons have names. | Not run |
 | TC-28 | Build and lint | Run `npm run lint` and `npm run build`. | Both exit successfully with no errors. | Not run |
+| TC-29 | Books list and search | Open `/books`; search by title, author, ISBN, and category. | Matching books appear; no-match search shows the empty-search message; clear returns the full list. | Not run |
+| TC-30 | Add book | Open `/books/new`, enter valid details, submit. | Success notice appears; the book is in the list; available copies equal total copies. | Not run |
+| TC-31 | Duplicate ISBN | Add a book with an existing ISBN. | Form stays open; ISBN field shows a unique-ISBN error; no second row is created. | Not run |
+| TC-32 | Edit book and copies | Edit a book title and raise total copies above active loans. | Details update; available copies rise by the same amount as total; active loans are preserved. | Not run |
+| TC-33 | Lower total below active loans | Edit a book with active loans and set total copies below the active count. | Form shows an error; total and available copies stay unchanged. | Not run |
+| TC-34 | Delete book without history | Create an unused book, then delete it and confirm. | Book disappears; success notice appears; dashboard total books drops. | Not run |
+| TC-35 | Delete book with history | Try to delete a seeded book that has loan history. | Delete is rejected; row stays; clear loan-history message appears. | Not run |

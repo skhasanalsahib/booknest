@@ -5,8 +5,9 @@ library. The librarian signs in to manage books, members, loans, returns, and ov
 fines. Built as a 4th-semester software development project with a real Postgres
 database and a live deployment.
 
-**Status:** Phase 1 complete — theme, responsive app shell, login/logout, database
-schema and seed, and live dashboard summary counts. Feature modules start in Phase 2.
+**Status:** Phase 2 complete — theme, responsive app shell, login/logout, database
+schema and seed, live dashboard counts, and the Books catalogue. Members, Issue/Return,
+and Overdue modules are next.
 
 ## Features
 
@@ -81,8 +82,10 @@ Never put the service-role key in this file or any `NEXT_PUBLIC_` variable.
 Follow `docs/setup.md`. In short:
 
 1. Paste `supabase/migrations/001_schema.sql` into the Supabase SQL editor and run it.
-2. Paste `supabase/seed.sql` into a new query and run it for sample data.
-3. Create the librarian user in **Authentication → Users** and disable public sign-up.
+2. Paste `supabase/migrations/002_book_copies.sql` into a new query and run it. If you
+   already ran the first migration, run only this one.
+3. Paste `supabase/seed.sql` into a new query and run it for sample data.
+4. Create the librarian user in **Authentication → Users** and disable public sign-up.
 
 ### 4. Run the app
 
@@ -106,10 +109,10 @@ account created in Supabase.
 
 ```txt
 app/                  App Router pages, login, authenticated route group
-components/           Layout, dashboard, and UI components
+components/           Layout, dashboard, books, and UI components
 lib/supabase/         Browser, server, and proxy Supabase clients
 lib/data/             All database and auth reads
-lib/actions/          Server actions (login, logout)
+lib/actions/          Server actions (auth and books)
 supabase/             Migration SQL and seed data
 docs/                 Requirements, database, architecture, tests, setup
 proxy.ts              Session refresh and auth redirects (Next.js 16)

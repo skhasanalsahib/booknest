@@ -1,7 +1,8 @@
 # BookNest — Database Design
 
 The database is Supabase Postgres. The schema lives in
-`supabase/migrations/001_schema.sql`; sample data lives in `supabase/seed.sql`.
+`supabase/migrations/001_schema.sql`, and copy-count maintenance lives in
+`supabase/migrations/002_book_copies.sql`. Sample data lives in `supabase/seed.sql`.
 All tables are in the `public` schema.
 
 ## 1. Design Conventions
@@ -10,8 +11,8 @@ All tables are in the `public` schema.
 - Calendar dates use `date` (`issue_date`, `due_date`, `return_date`).
 - Audit timestamps use `timestamptz` (`created_at`).
 - Money uses `numeric(10,2)` so fine amounts are exact.
-- `available_copies` is a stored counter kept correct by the issue/return functions
-  and a table check constraint.
+- `available_copies` is a stored counter kept correct by the issue/return functions,
+  a table check constraint, and the total-copies trigger in migration `002`.
 - Deleting a book or member with any loan history is blocked by foreign keys. This is
   stricter than the minimum rule (active loans) and preserves financial history.
 
@@ -150,6 +151,19 @@ cannot both pass the "max 3" check. Locking the book does the same for copy coun
 7. Return the updated loan row.
 
 Execution is revoked from `public`/`anon` and granted only to `authenticated`.
+
+### 5.3 `sync_available_copies()` trigger
+
+`002_book_copies.sql` installs a `before update of total_copies` trigger on
+`public.books`.
+
+1. Compute active copies as `old.total_copies - old.available_copies`.
+2. Raise an error if the new total is lower than active copies.
+3. Otherwise set `new.available_copies = new.total_copies - active copies`.
+
+This preserves active loans when a librarian edits the total, and it prevents the
+total from dropping below copies currently on loan. The trigger does not fire for the
+issue/return functions, which change only `available_copies`.
 
 ## 6. Row Level Security
 
