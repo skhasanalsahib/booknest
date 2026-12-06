@@ -46,25 +46,15 @@ export function BookForm({
         <TextField
           id="author"
           name="author"
-          label="Author"
+          label="Authors"
           defaultValue={book?.author}
           error={fieldErrors.author}
-          placeholder="Ernest Hemingway"
+          hint="Separate multiple authors with commas."
+          placeholder="Andrew Hunt, David Thomas"
           autoComplete="off"
-          maxLength={200}
+          maxLength={1000}
           required
-        />
-
-        <TextField
-          id="category"
-          name="category"
-          label="Category"
-          defaultValue={book?.category}
-          error={fieldErrors.category}
-          placeholder="Fiction"
-          autoComplete="off"
-          maxLength={80}
-          required
+          className="sm:col-span-2"
         />
 
         <TextField
@@ -77,6 +67,19 @@ export function BookForm({
           placeholder="9780684801223"
           autoComplete="off"
           maxLength={20}
+          required
+          className="sm:col-span-2"
+        />
+
+        <TextField
+          id="category"
+          name="category"
+          label="Category"
+          defaultValue={book?.category}
+          error={fieldErrors.category}
+          placeholder="Fiction"
+          autoComplete="off"
+          maxLength={80}
           required
         />
 

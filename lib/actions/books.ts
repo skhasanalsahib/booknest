@@ -31,6 +31,36 @@ function normalizeIsbn(value: string): string {
   return value.replace(/[\s-]/g, "").toUpperCase();
 }
 
+function normalizeAuthors(value: string): {
+  author: string;
+  error?: string;
+} {
+  const authors = value
+    .split(",")
+    .map((author) => author.trim().replace(/\s+/g, " "))
+    .filter(Boolean);
+
+  if (authors.length === 0) {
+    return { author: "", error: "At least one author is required." };
+  }
+
+  if (authors.length > 10) {
+    return {
+      author: authors.join(", "),
+      error: "Add at most 10 authors.",
+    };
+  }
+
+  if (authors.some((author) => author.length > 100)) {
+    return {
+      author: authors.join(", "),
+      error: "Each author must be 100 characters or fewer.",
+    };
+  }
+
+  return { author: authors.join(", ") };
+}
+
 function isValidIsbn(value: string): boolean {
   return /^(?:\d{9}[\dX]|\d{13})$/.test(value);
 }
@@ -40,7 +70,9 @@ function parseBook(formData: FormData): {
   fieldErrors?: Partial<Record<BookFormField, string>>;
 } {
   const title = textValue(formData, "title");
-  const author = textValue(formData, "author");
+  const { author, error: authorError } = normalizeAuthors(
+    textValue(formData, "author"),
+  );
   const isbn = normalizeIsbn(textValue(formData, "isbn"));
   const category = textValue(formData, "category");
   const copiesInput = String(formData.get("total_copies") ?? "").trim();
@@ -54,10 +86,8 @@ function parseBook(formData: FormData): {
     fieldErrors.title = "Title must be 200 characters or fewer.";
   }
 
-  if (!author) {
-    fieldErrors.author = "Author is required.";
-  } else if (author.length > 200) {
-    fieldErrors.author = "Author must be 200 characters or fewer.";
+  if (authorError) {
+    fieldErrors.author = authorError;
   }
 
   if (!isbn) {
