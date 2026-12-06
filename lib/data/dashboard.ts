@@ -1,8 +1,11 @@
+import { io } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import type { BookRow, DashboardCounts } from "@/lib/types";
 import { getCurrentUser } from "./auth";
 
-function today(): string {
+// The due-date comparison must use the request date, not a build-time date.
+async function today(): Promise<string> {
+  await io();
   return new Date().toISOString().slice(0, 10);
 }
 
@@ -10,7 +13,7 @@ export async function getDashboardCounts(): Promise<DashboardCounts> {
   await getCurrentUser();
 
   const supabase = await createClient();
-  const currentDate = today();
+  const currentDate = await today();
 
   const [booksResult, membersResult, issuedResult, overdueResult] =
     await Promise.all([
@@ -53,11 +56,12 @@ export async function getOverdueCount(): Promise<number> {
   await getCurrentUser();
 
   const supabase = await createClient();
+  const currentDate = await today();
   const { count, error } = await supabase
     .from("issues")
     .select("id", { count: "exact", head: true })
     .is("return_date", null)
-    .lt("due_date", today());
+    .lt("due_date", currentDate);
 
   if (error) {
     throw new Error(`Could not load the overdue count: ${error.message}`);
