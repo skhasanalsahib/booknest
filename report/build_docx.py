@@ -833,8 +833,9 @@ def fallback_build() -> None:
     OUTPUT_MARKDOWN.write_text(combined, encoding="utf-8")
     renderer = DocxRenderer()
     renderer.render_document(chapter_chunks_for_docx(), OUTPUT_DOCX)
-    renderer_reference = DocxRenderer()
-    renderer_reference.render_document([], REFERENCE_DOCX)
+    if not REFERENCE_DOCX.exists():
+        renderer_reference = DocxRenderer()
+        renderer_reference.render_document([], REFERENCE_DOCX)
 
 
 def pdf_build() -> bool:
