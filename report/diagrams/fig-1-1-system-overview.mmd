@@ -1,0 +1,10 @@
+flowchart LR
+  Librarian[Librarian] --> Web[BookNest on Vercel]
+  Web --> Auth[Supabase Auth]
+  Web --> DB[(Supabase PostgreSQL)]
+  DB --> Books[books]
+  DB --> Members[members]
+  DB --> Issues[issues]
+  Web --> Books
+  Web --> Members
+  Web --> Issues
