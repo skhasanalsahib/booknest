@@ -321,10 +321,14 @@ default.
 
 ## 4.8 Screenshots
 
-The following screenshots are required. They are not generated. Each figure
-currently has a placeholder box. Save a real screenshot with the exact filename
-under `report/screenshots/`; remove the placeholder when rendering. Full
-checklist is in `report/screenshots/NEEDED.md`.
+The following screenshots are required. All nine real PNG files listed are
+present under `report/screenshots/` and are embedded. Existing screenshots must
+still be checked for private data, accuracy, and readability. A local OCR scan
+found sample contact details but no key-like secret; it did not replace careful
+visual review. That scan also suggests `return-book-with-fine.png` currently
+shows a `Book returned on time. No fine.` message rather than a `Fine collected`
+message; `[TODO: replace return-book-with-fine.png with an actual late-return
+fine screenshot.]` Full checklist is in `report/screenshots/NEEDED.md`.
 
 ![Figure 4.1: Login screenshot](../screenshots/login.png)
 

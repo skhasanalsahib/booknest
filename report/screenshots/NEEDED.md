@@ -1,12 +1,15 @@
 # Screenshots needed
 
-Create real screenshots and save each with the exact filename shown. Save files
-in this directory. Do not create fake screenshots. Use test or sample data only
-after checking that no real member details, passwords, API keys, project keys,
-service-role keys, private phone numbers, private email addresses, or private
-member data appear. Crop browser password areas, operating-system status bars,
-Supabase keys, Vercel environment values, `.env.local`, terminal output, and
-private URLs if needed.
+Save each real screenshot with the exact filename shown. Save files in this
+directory. Do not create fake screenshots. Nine PNGs are present. Existing
+screenshots must be checked for accuracy, readability, and privacy before
+submission. `return-book-with-fine.png` needs verification or replacement if it
+does not show a collected late fine. Use test or sample data only after checking
+that no real member details, passwords, API keys, project keys, service-role
+keys, private phone numbers, private email addresses, or private member data
+appear. Crop browser password areas, operating-system status bars, Supabase
+keys, Vercel environment values, `.env.local`, terminal output, and private URLs
+if needed.
 
 For printable output, use clear PNG images, at least 1400 px wide when practical.
 Keep text readable in black and white printing. Add short captions in the report.

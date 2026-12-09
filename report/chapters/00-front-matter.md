@@ -1,14 +1,14 @@
 # BookNest: Web-based Library Management Information System
 
-**Project title:** BookNest: Web-based Library Management Information System  
-**Course:** [TODO: course name and code]  
-**University / department:** [TODO: university, department]  
-**Semester and submission date:** [TODO: semester, date]  
-**Submitted to:** [TODO: faculty name and designation]  
-**Group number and section:** [TODO: group, section]  
+**Project title:** BookNest: Web-based Library Management Information System
+**Course:** [TODO: course name and code]
+**University / department:** [TODO: university, department]
+**Semester and submission date:** [TODO: semester, date]
+**Submitted to:** [TODO: faculty name and designation]
+**Group number and section:** [TODO: group, section]
 
-**Faculty formatting rules:** none given  
-**Expected diagrams:** unknown  
+**Faculty formatting rules:** none given
+**Expected diagrams:** unknown
 
 | Member | Contribution |
 | --- | --- |
@@ -16,7 +16,7 @@
 | [Name, ID] | TODO |
 | [Name, ID] | TODO |
 
-**Member list:** [Name, ID] x N  
+**Member list:** [Name, ID] x N
 
 ---
 

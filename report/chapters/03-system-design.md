@@ -49,7 +49,7 @@ No service-role key is used.
 
 ## 3.3 Data dictionary
 
-### Table 3.1: `books`
+### Books table
 
 | Column | Type | Constraints | Description |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ No service-role key is used.
 
 Table 3.1: `books` table.
 
-### Table 3.2: `members`
+### Members table
 
 | Column | Type | Constraints | Description |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ Table 3.1: `books` table.
 
 Table 3.2: `members` table.
 
-### Table 3.3: `issues`
+### Issues table
 
 | Column | Type | Constraints | Description |
 | --- | --- | --- | --- |

@@ -14,20 +14,14 @@ values, or service-role keys.
 {{FULL_SCHEMA_SQL}}
 ```
 
-## Appendix B. Complete scenario test checklist
+## Appendix B. Screenshot checklist
 
-Source: `docs/test-cases.md`. Status shown is copied from repository. No unrun
-case is marked `Pass`. `Not run` means not confirmed, not `Fail`. No independent
-result is invented. Four cases are recorded `Pass`; 47 are `Not run`; none are
-recorded `Fail`. Conditional checks in Chapter 5 are separate from this table.
-
-{{TEST_CASES_TABLE}}
-
-## Appendix C. Screenshot checklist
-
-Required real screenshots. Filenames are exact. Until each file exists in
-`report/screenshots/`, Chapter 4 contains placeholder boxes. No fake screenshots
-are included. Full instructions are in `report/screenshots/NEEDED.md`.
+Required real screenshots. Filenames are exact. Nine PNG files are present in
+`report/screenshots/`. Chapter 4 embeds them. No fake screenshots are included.
+Existing screenshots still require checking for private data, accuracy, and
+readability. The `return-book-with-fine.png` content needs verification or
+replacement if it does not show a collected late fine. Full instructions are in
+`report/screenshots/NEEDED.md`.
 
 | Filename | Figure | Required content |
 | --- | --- | --- |
@@ -41,7 +35,7 @@ are included. Full instructions are in `report/screenshots/NEEDED.md`.
 | `overdue-list.png` | Figure 4.8 | Overdue list, days late, fines, summary, return. |
 | `mobile-view.png` | Figure 4.9 | 360 px responsive view. |
 
-## Appendix D. Known mismatches between docs and code
+## Appendix C. Known mismatches between docs and code
 
 The repository documentation was checked against code and SQL. No project code
 was changed for this report. These mismatches should be corrected in docs or
@@ -58,7 +52,7 @@ code separately.
 | `docs/project-report.md` and `docs/database-crud-guide.md` | Earlier generated reports. | Formal `report/` output rechecks claims against current code. Some earlier wording is less precise than this report; repository docs were not corrected in this task. |
 | `docs/requirements.md`, report scope | Report exports are listed as out of scope. | This separate printable project report is generated; no app report-export feature was added. |
 
-## Appendix E. TODOs and unconfirmed items
+## Appendix D. TODOs and unconfirmed items
 
 ### Required project details
 
