@@ -1,0 +1,16 @@
+flowchart LR
+  Start([Start return]) --> Login{Signed in?}
+  Login -->|No| LoginPage[Redirect to login]
+  Login -->|Yes| Input[Receive issue_id]
+  Input --> Valid{Valid UUID?}
+  Valid -->|No| InputError[Show error]
+  Valid -->|Yes| Checks{Loan exists + still active?}
+  Checks -->|No| Reject[Show error; no changes]
+  Checks -->|Yes| Calculate["D = max(0, current_date - due_date); fine = D * 5"]
+  Calculate --> Update[Set return_date + fine_amount + restore copy]
+  Update --> Commit[Commit atomically]
+  Commit --> Success[Revalidate + show fine or no fine]
+  Success --> Finish([End])
+  LoginPage --> Finish
+  InputError --> Finish
+  Reject --> Finish

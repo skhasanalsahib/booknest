@@ -1,0 +1,29 @@
+sequenceDiagram
+  participant L as Librarian
+  participant UI as BookNest UI
+  participant SA as Server Action
+  participant F as PostgreSQL issue_book / return_book
+  participant T as books + issues
+
+  L->>UI: Choose book + member
+  UI->>SA: book_id + member_id
+  SA->>SA: Check current user + UUIDs
+  SA->>F: rpc issue_book
+  F->>F: Require auth.uid()
+  F->>T: Lock rows and check rules
+  F->>T: Insert loan and due_date = issue_date + 14
+  F->>T: available_copies = available_copies - 1
+  F-->>SA: New loan
+  SA->>UI: Revalidate and show due date
+
+  L->>UI: Return active loan
+  UI->>SA: issue_id
+  SA->>SA: Check current user + UUID
+  SA->>F: rpc return_book
+  F->>F: Require auth.uid()
+  F->>T: Lock loan and reject already returned
+  F->>F: fine = max(0, current_date - due_date) * 5
+  F->>T: return_date = current_date and fine_amount = fine
+  F->>T: available_copies = available_copies + 1
+  F-->>SA: Returned loan + fine
+  SA->>UI: Revalidate and show fine or no fine

@@ -1,0 +1,37 @@
+flowchart TB
+  Browser[Librarian browser]
+  Vercel[Vercel hosting]
+  Proxy[proxy.ts session check]
+  ServerComponents[Next.js Server Components]
+  ServerActions[Next.js Server Actions]
+  Data[lib/data queries]
+  Mutations[lib/actions mutations]
+  SupabaseAuth[Supabase Auth]
+  DB[(Supabase PostgreSQL)]
+  Books[books]
+  Members[members]
+  Issues[issues]
+  Constraints[Constraints + indexes]
+  RLS[Row Level Security]
+  Functions[issue_book + return_book]
+  Trigger[sync_available_copies trigger]
+
+  Browser --> Vercel
+  Vercel --> Proxy
+  Proxy --> SupabaseAuth
+  Proxy --> ServerComponents
+  Proxy --> ServerActions
+  ServerComponents --> Data
+  ServerActions --> Mutations
+  Data --> DB
+  Mutations --> DB
+  Mutations --> SupabaseAuth
+  DB --> Books
+  DB --> Members
+  DB --> Issues
+  DB --> Constraints
+  DB --> RLS
+  DB --> Functions
+  DB --> Trigger
+  Functions --> Books
+  Functions --> Issues

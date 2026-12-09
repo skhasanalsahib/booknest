@@ -1,0 +1,47 @@
+flowchart TB
+  App[app routes]
+  Login[Login page + form]
+  Shell[AppShell + Sidebar + Header]
+  Dashboard[Dashboard components]
+  Books[Books components]
+  Members[Members components]
+  Issues[Issue/Return components]
+  Overdue[Overdue components]
+  UI[Reusable UI components]
+  Actions[lib/actions auth books members issues]
+  Data[lib/data auth books members issues dashboard issue-utils]
+  Supabase[lib/supabase client server proxy]
+  Format[lib/format lib/validation lib/issue-status]
+  Types[lib/types]
+  Proxy[proxy.ts]
+  Migrations[supabase/migrations 001 002]
+  Seed[supabase/seed.sql]
+
+  App --> Login
+  App --> Shell
+  App --> Dashboard
+  App --> Books
+  App --> Members
+  App --> Issues
+  App --> Overdue
+  Shell --> UI
+  Dashboard --> UI
+  Books --> UI
+  Members --> UI
+  Issues --> UI
+  Overdue --> UI
+  Login --> Actions
+  Books --> Actions
+  Members --> Actions
+  Issues --> Actions
+  Overdue --> Actions
+  App --> Data
+  Proxy --> Supabase
+  Actions --> Supabase
+  Data --> Supabase
+  Actions --> Format
+  Data --> Format
+  Actions --> Types
+  Data --> Types
+  Supabase --> Migrations
+  Migrations --> Seed

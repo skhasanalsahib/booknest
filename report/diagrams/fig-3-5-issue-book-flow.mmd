@@ -1,0 +1,15 @@
+flowchart LR
+  Start([Start issue]) --> Login{Signed in?}
+  Login -->|No| LoginPage[Redirect to login]
+  Login -->|Yes| Input[Receive book_id + member_id]
+  Input --> Valid{Valid UUIDs?}
+  Valid -->|No| InputError[Show field error]
+  Valid -->|Yes| Checks{Book + member + 3-loan + copy checks pass?}
+  Checks -->|No| Reject[Show specific error; no changes]
+  Checks -->|Yes| Create[Insert loan + set dates + decrease copy]
+  Create --> Commit[Commit atomically]
+  Commit --> Success[Revalidate + show due date]
+  Success --> Finish([End])
+  LoginPage --> Finish
+  InputError --> Finish
+  Reject --> Finish
