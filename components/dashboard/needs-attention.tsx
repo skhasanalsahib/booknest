@@ -44,12 +44,10 @@ export function NeedsAttention({
 
             return (
               <li key={issue.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-                <span
-                  className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger"
+                <AlertTriangle
+                  className="mt-0.5 size-4 shrink-0 text-danger"
                   aria-hidden="true"
-                >
-                  <AlertTriangle className="size-4" />
-                </span>
+                />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-ink">
                     {issue.book?.title ?? "Book unavailable"}

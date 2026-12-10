@@ -74,12 +74,10 @@ export function IssueList({
               className="flex flex-col gap-4 px-5 py-4 xl:flex-row xl:items-center"
             >
               <div className="flex min-w-0 flex-1 items-start gap-3">
-                <span
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"
+                <BookOpen
+                  className="mt-0.5 size-5 shrink-0 text-primary"
                   aria-hidden="true"
-                >
-                  <BookOpen className="size-5" />
-                </span>
+                />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-semibold text-ink">{bookTitle}</p>

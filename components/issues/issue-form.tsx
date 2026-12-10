@@ -22,7 +22,7 @@ export function IssueForm({
   const disabled = pending || !hasBooks || !hasEligibleMembers;
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form action={formAction} className="space-y-5" noValidate aria-busy={pending}>
       {state?.error ? <Notice tone="danger">{state.error}</Notice> : null}
 
       {!hasBooks ? (
@@ -73,7 +73,7 @@ export function IssueForm({
           Only titles with at least one available copy are listed.
         </p>
         {fieldErrors.book_id ? (
-          <p id="book_id-error" className="text-xs font-medium text-danger">
+          <p id="book_id-error" role="alert" className="text-xs font-medium text-danger">
             {fieldErrors.book_id}
           </p>
         ) : null}
@@ -120,7 +120,7 @@ export function IssueForm({
           A member can hold at most 3 active loans. Full members are disabled.
         </p>
         {fieldErrors.member_id ? (
-          <p id="member_id-error" className="text-xs font-medium text-danger">
+          <p id="member_id-error" role="alert" className="text-xs font-medium text-danger">
             {fieldErrors.member_id}
           </p>
         ) : null}
@@ -137,7 +137,7 @@ export function IssueForm({
           ) : (
             <BookUp className="size-4" aria-hidden="true" />
           )}
-          {pending ? "Issuing..." : "Issue book"}
+          {pending ? "Issuing…" : "Issue book"}
         </Button>
       </div>
     </form>

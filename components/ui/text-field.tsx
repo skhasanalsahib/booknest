@@ -2,7 +2,7 @@ import type * as React from "react";
 import { cn } from "@/lib/cn";
 
 export const inputStyles =
-  "h-11 w-full rounded-field border border-line bg-surface-muted px-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60";
+  "h-11 w-full rounded-field border border-line bg-surface-muted px-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60";
 
 export function TextField({
   id,

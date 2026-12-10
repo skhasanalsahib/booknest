@@ -24,9 +24,11 @@ export function MemberSearch({ query }: { query?: string }) {
             name="q"
             type="search"
             defaultValue={query}
-            placeholder="Search name, member code, email, or phone"
+            placeholder="Search name, member code, email, or phone…"
             maxLength={100}
-            className="h-10 w-full rounded-field border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            autoComplete="off"
+            spellCheck={false}
+            className="h-10 w-full rounded-field border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-muted transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
           />
         </div>
         <Button type="submit" variant="secondary">

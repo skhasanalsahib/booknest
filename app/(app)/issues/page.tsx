@@ -135,7 +135,7 @@ async function IssuesContent({
           className={cn(
             issueTabClass,
             mode === "issue"
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-accent"
               : "text-ink-soft hover:bg-surface-muted hover:text-ink",
           )}
         >
@@ -148,7 +148,7 @@ async function IssuesContent({
           className={cn(
             returnTabClass,
             mode === "return"
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-accent"
               : "text-ink-soft hover:bg-surface-muted hover:text-ink",
           )}
         >
@@ -158,7 +158,7 @@ async function IssuesContent({
             className={cn(
               "rounded-full px-1.5 py-0.5 text-[11px] font-bold",
               mode === "return"
-                ? "bg-white/20 text-white"
+                ? "bg-on-accent/20 text-on-accent"
                 : "bg-surface-muted text-muted",
             )}
           >
@@ -229,7 +229,7 @@ async function IssuesContent({
               </p>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-2xl font-semibold tracking-tight text-ink">
+                  <p className="text-2xl font-semibold tracking-tight text-ink tabular-nums">
                     {desk.books.length}
                   </p>
                   <p className="mt-0.5 text-xs leading-5 text-muted">
@@ -237,7 +237,7 @@ async function IssuesContent({
                   </p>
                 </div>
                 <div>
-                  <p className="text-2xl font-semibold tracking-tight text-ink">
+                  <p className="text-2xl font-semibold tracking-tight text-ink tabular-nums">
                     {desk.eligibleMembers}
                   </p>
                   <p className="mt-0.5 text-xs leading-5 text-muted">

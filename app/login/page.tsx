@@ -35,26 +35,29 @@ export default function LoginPage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-warning-soft/60 blur-3xl"
+        className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-line/60 blur-3xl"
       />
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <section className="hidden flex-col justify-between rounded-card bg-primary-strong p-10 text-white shadow-lift lg:flex">
+        <section className="hidden flex-col justify-between rounded-card border border-line bg-surface p-10 shadow-card lg:flex">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-field bg-white/12">
+              <span className="flex size-11 items-center justify-center rounded-field bg-primary text-on-accent">
                 <BookMarked className="size-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-lg font-semibold tracking-tight">BookNest</p>
-                <p className="text-sm text-white/65">Library manager</p>
+                <p translate="no" className="font-display text-lg font-semibold tracking-tight text-ink">
+                  BookNest
+                </p>
+                <p className="text-sm text-muted">Library manager</p>
               </div>
             </div>
 
-            <h2 className="mt-14 max-w-sm text-4xl leading-tight font-semibold tracking-tight">
-              A calmer way to run a small library.
+            <h2 className="mt-14 max-w-sm text-4xl leading-tight font-semibold tracking-tight text-ink">
+              A <span className="text-primary">calmer</span> way to run a small
+              library.
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-white/70">
+            <p className="mt-4 max-w-sm text-sm leading-6 text-ink-soft">
               Keep the catalogue, members, loans, and fines in one place. Built
               for one librarian and a busy front desk.
             </p>
@@ -66,29 +69,30 @@ export default function LoginPage() {
               return (
                 <li
                   key={highlight.text}
-                  className="flex items-start gap-3 text-sm text-white/80"
+                  className="flex items-start gap-3 text-sm text-ink-soft"
                 >
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-white/12">
-                    <Icon className="size-3.5" aria-hidden="true" />
-                  </span>
+                  <Icon
+                    className="mt-0.5 size-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   {highlight.text}
                 </li>
               );
             })}
           </ul>
 
-          <p className="text-xs text-white/55">
+          <p className="text-xs text-muted">
             University semester project · Next.js, Supabase, Vercel
           </p>
         </section>
 
         <section className="rounded-card border border-line bg-surface p-6 shadow-card sm:p-8 lg:p-10">
           <div className="flex items-center gap-3 lg:hidden">
-            <span className="flex size-10 items-center justify-center rounded-field bg-primary text-white">
+            <span className="flex size-10 items-center justify-center rounded-field bg-primary text-on-accent">
               <BookMarked className="size-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-base font-semibold tracking-tight text-ink">
+              <p translate="no" className="font-display text-base font-semibold tracking-tight text-ink">
                 BookNest
               </p>
               <p className="text-xs text-muted">Library manager</p>
@@ -96,10 +100,7 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-8 lg:mt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-              Librarian access
-            </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">
               Welcome back
             </h1>
             <p className="mt-1.5 text-sm leading-6 text-muted">
@@ -112,7 +113,10 @@ export default function LoginPage() {
           <p className="mt-8 border-t border-line pt-5 text-xs leading-5 text-muted">
             There is no member sign-up. If sign-in reports a configuration
             problem, check the Supabase values in{" "}
-            <code className="rounded bg-surface-muted px-1.5 py-0.5 text-ink-soft">
+            <code
+              translate="no"
+              className="rounded bg-surface-muted px-1.5 py-0.5 text-ink-soft"
+            >
               .env.local
             </code>
             .

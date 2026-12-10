@@ -11,7 +11,7 @@ export function SummaryCards({ counts }: { counts: DashboardCounts }) {
     value: number;
     hint: string;
     icon: LucideIcon;
-    tone: string;
+    iconClass: string;
     danger?: boolean;
   }> = [
     {
@@ -19,21 +19,22 @@ export function SummaryCards({ counts }: { counts: DashboardCounts }) {
       value: counts.totalBooks,
       hint: "Copies in the collection",
       icon: BookOpen,
-      tone: "bg-primary-soft text-primary",
+      iconClass: "text-primary",
     },
     {
       label: "Books Issued",
       value: counts.booksIssued,
       hint: "Active loans right now",
       icon: BookUp,
-      tone: "bg-warning-soft text-warning",
+      iconClass: "text-warning",
     },
     {
       label: "Overdue Books",
       value: counts.overdueBooks,
       hint: "Past their due date",
       icon: Clock,
-      tone: "bg-danger-soft text-danger",
+      iconClass:
+        counts.overdueBooks > 0 ? "text-danger" : "text-success",
       danger: true,
     },
     {
@@ -41,7 +42,7 @@ export function SummaryCards({ counts }: { counts: DashboardCounts }) {
       value: counts.totalMembers,
       hint: "Registered members",
       icon: Users,
-      tone: "bg-success-soft text-success",
+      iconClass: "text-success",
     },
   ];
 
@@ -65,14 +66,10 @@ export function SummaryCards({ counts }: { counts: DashboardCounts }) {
                   {numberFormatter.format(card.value)}
                 </p>
               </div>
-              <span
-                className={cn(
-                  "flex size-11 shrink-0 items-center justify-center rounded-field",
-                  card.tone,
-                )}
-              >
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
+              <Icon
+                className={cn("size-5 shrink-0", card.iconClass)}
+                aria-hidden="true"
+              />
             </div>
             <p className="mt-3 text-xs text-muted">{card.hint}</p>
           </Card>

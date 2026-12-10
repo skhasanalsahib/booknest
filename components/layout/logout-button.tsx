@@ -18,7 +18,7 @@ function LogoutSubmit() {
       ) : (
         <LogOut className="size-4" aria-hidden="true" />
       )}
-      {pending ? "Signing out..." : "Sign out"}
+      {pending ? "Signing out…" : "Sign out"}
     </button>
   );
 }

@@ -14,9 +14,10 @@ export default function AppError({
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-xl items-center">
       <Card className="w-full p-8 text-center">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-danger-soft text-danger">
-          <AlertTriangle className="size-5" aria-hidden="true" />
-        </div>
+        <AlertTriangle
+          className="mx-auto size-6 text-danger"
+          aria-hidden="true"
+        />
         <h2 className="mt-4 text-xl font-semibold tracking-tight text-ink">
           Something went wrong
         </h2>

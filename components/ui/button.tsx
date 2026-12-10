@@ -5,10 +5,10 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-strong",
+  primary: "bg-primary text-on-accent hover:bg-primary-strong",
   secondary: "border border-line bg-surface text-ink hover:bg-surface-muted",
   ghost: "text-ink-soft hover:bg-surface-muted hover:text-ink",
-  danger: "bg-danger text-white hover:bg-danger/90",
+  danger: "bg-danger text-on-accent hover:bg-danger/90",
 };
 
 const sizes: Record<ButtonSize, string> = {

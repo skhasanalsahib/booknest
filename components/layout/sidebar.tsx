@@ -84,7 +84,7 @@ export function Sidebar({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-surface transition-transform duration-200 lg:visible lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col overscroll-contain border-r border-line bg-surface transition-transform duration-200 lg:visible lg:translate-x-0",
           open ? "visible translate-x-0" : "invisible -translate-x-full",
         )}
         aria-label="Sidebar"
@@ -95,11 +95,11 @@ export function Sidebar({
             onClick={onClose}
             className="flex min-w-0 flex-1 items-center gap-3 rounded-field p-1"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-field bg-primary text-white shadow-card">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-field bg-primary text-on-accent shadow-card">
               <BookMarked className="size-5" aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className="block text-base font-semibold tracking-tight text-ink">
+              <span translate="no" className="font-display block text-base font-semibold tracking-tight text-ink">
                 BookNest
               </span>
               <span className="block truncate text-xs text-muted">

@@ -22,7 +22,7 @@ export function BookForm({
   const editing = mode === "edit";
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form action={formAction} className="space-y-5" noValidate aria-busy={pending}>
       {editing && book ? (
         <input type="hidden" name="id" value={book.id} />
       ) : null}
@@ -36,7 +36,7 @@ export function BookForm({
           label="Title"
           defaultValue={book?.title}
           error={fieldErrors.title}
-          placeholder="The Old Man and the Sea"
+          placeholder="The Old Man and the Sea…"
           autoComplete="off"
           maxLength={200}
           required
@@ -50,7 +50,7 @@ export function BookForm({
           defaultValue={book?.author}
           error={fieldErrors.author}
           hint="Separate multiple authors with commas."
-          placeholder="Andrew Hunt, David Thomas"
+          placeholder="Andrew Hunt, David Thomas…"
           autoComplete="off"
           maxLength={1000}
           required
@@ -64,8 +64,9 @@ export function BookForm({
           defaultValue={book?.isbn}
           error={fieldErrors.isbn}
           hint="ISBN-10 or ISBN-13. Spaces and hyphens are removed."
-          placeholder="9780684801223"
+          placeholder="9780684801223…"
           autoComplete="off"
+          spellCheck={false}
           maxLength={20}
           required
           className="sm:col-span-2"
@@ -77,7 +78,7 @@ export function BookForm({
           label="Category"
           defaultValue={book?.category}
           error={fieldErrors.category}
-          placeholder="Fiction"
+          placeholder="Fiction…"
           autoComplete="off"
           maxLength={80}
           required
@@ -117,7 +118,7 @@ export function BookForm({
             <Save className="size-4" aria-hidden="true" />
           )}
           {pending
-            ? "Saving..."
+            ? "Saving…"
             : editing
               ? "Save changes"
               : "Add book"}

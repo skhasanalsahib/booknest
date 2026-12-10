@@ -27,12 +27,10 @@ export function ActiveLoansPreview({ issues }: { issues: ActiveIssue[] }) {
 
       {issues.length === 0 ? (
         <div className="flex items-start gap-3 px-5 py-6">
-          <span
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"
+          <BookOpen
+            className="mt-0.5 size-4 shrink-0 text-primary"
             aria-hidden="true"
-          >
-            <BookOpen className="size-4" />
-          </span>
+          />
           <div>
             <p className="text-sm font-medium text-ink">No active loans</p>
             <p className="mt-0.5 text-xs leading-5 text-muted">
@@ -51,12 +49,10 @@ export function ActiveLoansPreview({ issues }: { issues: ActiveIssue[] }) {
                 className="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <span
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"
+                  <BookOpen
+                    className="size-4 shrink-0 text-primary"
                     aria-hidden="true"
-                  >
-                    <BookOpen className="size-4" />
-                  </span>
+                  />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-ink">
                       {issue.book?.title ?? "Book unavailable"}
@@ -68,7 +64,7 @@ export function ActiveLoansPreview({ issues }: { issues: ActiveIssue[] }) {
                     </p>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 pl-12 sm:pl-0">
+                <div className="flex shrink-0 items-center gap-2">
                   <span className="text-xs text-muted">
                     Due {formatDate(issue.due_date)}
                   </span>

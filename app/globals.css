@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #fbf3ea;
-  --color-surface: #ffffff;
-  --color-surface-muted: #fdf8f3;
-  --color-line: #ecdccd;
-  --color-line-strong: #ddc7b4;
-  --color-ink: #35241a;
-  --color-ink-soft: #5f4a3a;
-  --color-muted: #806b5b;
+  --color-canvas: #f4f4f6;
+  --color-surface: #fafafa;
+  --color-surface-muted: #efeff2;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #3f3f46;
+  --color-muted: #6b6b73;
+  --color-on-accent: #fafafa;
 
-  --color-primary: #8a4b1f;
-  --color-primary-strong: #6d3713;
-  --color-primary-soft: #f6e7d7;
+  --color-primary: #5850af;
+  --color-primary-strong: #45408f;
+  --color-primary-soft: #ecebfa;
 
-  --color-warning: #b45309;
-  --color-warning-soft: #fef0c7;
+  --color-warning: #92400e;
+  --color-warning-soft: #fef3c7;
   --color-success: #0f766e;
   --color-success-soft: #ccfbf1;
   --color-danger: #b42318;
@@ -26,9 +28,9 @@
   --radius-card: 1rem;
   --radius-field: 0.75rem;
 
-  --shadow-card: 0 1px 2px rgb(53 36 26 / 0.04),
-    0 10px 30px -12px rgb(53 36 26 / 0.12);
-  --shadow-lift: 0 16px 40px -18px rgb(53 36 26 / 0.28);
+  --shadow-card: 0 1px 2px rgb(10 10 10 / 0.04),
+    0 10px 30px -12px rgb(10 10 10 / 0.12);
+  --shadow-lift: 0 16px 40px -18px rgb(10 10 10 / 0.26);
 }
 
 @layer base {
@@ -39,11 +41,31 @@
   }
 
   html {
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(88 80 175 / 0.18);
+    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-canvas font-sans text-ink antialiased;
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -54,5 +76,16 @@
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

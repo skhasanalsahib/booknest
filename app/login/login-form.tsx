@@ -9,7 +9,7 @@ export function LoginForm() {
   const [state, formAction, pending] = useActionState(login, undefined);
 
   return (
-    <form action={formAction} className="mt-8 space-y-5" noValidate>
+    <form action={formAction} className="mt-8 space-y-5" noValidate aria-busy={pending}>
       <div>
         <label htmlFor="email" className="text-sm font-medium text-ink">
           Email address
@@ -19,10 +19,12 @@ export function LoginForm() {
           name="email"
           type="email"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           required
           defaultValue={state?.email}
-          placeholder="librarian@university.edu"
-          className="mt-1.5 h-11 w-full rounded-field border border-line bg-surface-muted px-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          placeholder="librarian@university.edu…"
+          className="mt-1.5 h-11 w-full rounded-field border border-line bg-surface-muted px-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
         />
       </div>
 
@@ -37,8 +39,8 @@ export function LoginForm() {
           autoComplete="current-password"
           required
           minLength={6}
-          placeholder="Enter your password"
-          className="mt-1.5 h-11 w-full rounded-field border border-line bg-surface-muted px-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          placeholder="Enter your password…"
+          className="mt-1.5 h-11 w-full rounded-field border border-line bg-surface-muted px-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
         />
       </div>
 
@@ -64,7 +66,7 @@ export function LoginForm() {
         ) : (
           <LogIn className="size-4" aria-hidden="true" />
         )}
-        {pending ? "Signing in..." : "Sign in"}
+        {pending ? "Signing in…" : "Sign in"}
       </Button>
     </form>
   );

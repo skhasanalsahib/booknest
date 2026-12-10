@@ -19,7 +19,7 @@ export function OverdueSummary({
     value: string | number;
     hint: string;
     icon: LucideIcon;
-    tone: string;
+    iconClass: string;
     danger?: boolean;
   }> = [
     {
@@ -27,7 +27,7 @@ export function OverdueSummary({
       value: count,
       hint: "Active loans past their due date",
       icon: Clock,
-      tone: "bg-danger-soft text-danger",
+      iconClass: "text-danger",
       danger: true,
     },
     {
@@ -35,7 +35,7 @@ export function OverdueSummary({
       value: formatMoney(totalFine),
       hint: "Current amount at 5 Tk per late day",
       icon: CircleDollarSign,
-      tone: "bg-warning-soft text-warning",
+      iconClass: "text-warning",
     },
     {
       label: "Members affected",
@@ -47,7 +47,7 @@ export function OverdueSummary({
             } late`
           : "No overdue loans",
       icon: Users,
-      tone: "bg-primary-soft text-primary",
+      iconClass: "text-primary",
     },
   ];
 
@@ -62,21 +62,17 @@ export function OverdueSummary({
                 <p className="text-sm font-medium text-muted">{card.label}</p>
                 <p
                   className={cn(
-                    "mt-2 text-3xl font-semibold tracking-tight",
+                    "mt-2 text-3xl font-semibold tracking-tight tabular-nums",
                     card.danger ? "text-danger" : "text-ink",
                   )}
                 >
                   {card.value}
                 </p>
               </div>
-              <span
-                className={cn(
-                  "flex size-11 shrink-0 items-center justify-center rounded-field",
-                  card.tone,
-                )}
-              >
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
+              <Icon
+                className={cn("size-5 shrink-0", card.iconClass)}
+                aria-hidden="true"
+              />
             </div>
             <p className="mt-3 text-xs leading-5 text-muted">{card.hint}</p>
           </Card>

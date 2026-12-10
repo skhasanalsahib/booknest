@@ -15,35 +15,35 @@ export function QuickActions() {
     label: string;
     description: string;
     icon: LucideIcon;
-    tone: string;
+    iconClass: string;
   }> = [
     {
       href: "/issues?mode=issue",
       label: "Issue a book",
       description: "Start a 14-day loan",
       icon: BookUp,
-      tone: "bg-primary-soft text-primary",
+      iconClass: "text-primary",
     },
     {
       href: "/issues?mode=return",
       label: "Return a book",
       description: "Close a loan and collect a fine",
       icon: RotateCcw,
-      tone: "bg-warning-soft text-warning",
+      iconClass: "text-warning",
     },
     {
       href: "/books/new",
       label: "Add a book",
       description: "Grow the catalogue",
       icon: BookPlus,
-      tone: "bg-success-soft text-success",
+      iconClass: "text-success",
     },
     {
       href: "/members/new",
       label: "Add a member",
       description: "Register a borrower",
       icon: UserPlus,
-      tone: "bg-surface-muted text-ink-soft",
+      iconClass: "text-ink-soft",
     },
   ];
 
@@ -57,14 +57,10 @@ export function QuickActions() {
             href={action.href}
             className="group flex items-center gap-3 rounded-card border border-line bg-surface p-4 shadow-card transition hover:border-line-strong hover:shadow-lift motion-safe:hover:-translate-y-0.5"
           >
-            <span
-              className={cn(
-                "flex size-10 shrink-0 items-center justify-center rounded-field",
-                action.tone,
-              )}
-            >
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
+            <Icon
+              className={cn("size-5 shrink-0", action.iconClass)}
+              aria-hidden="true"
+            />
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-ink">
                 {action.label}

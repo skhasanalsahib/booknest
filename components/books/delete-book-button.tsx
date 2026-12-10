@@ -41,7 +41,7 @@ export function DeleteBookButton({
           ) : (
             <Trash2 className="size-4" aria-hidden="true" />
           )}
-          {pending ? "Deleting..." : "Delete"}
+          {pending ? "Deleting…" : "Delete"}
         </Button>
       </form>
       {state?.error ? (

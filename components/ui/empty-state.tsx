@@ -21,9 +21,7 @@ export function EmptyState({
         className,
       )}
     >
-      <div className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary [&_svg]:size-5">
-        {icon}
-      </div>
+      <div className="text-primary [&_svg]:size-7">{icon}</div>
       <div className="space-y-1">
         <h2 className="text-base font-semibold text-ink">{title}</h2>
         <p className="mx-auto max-w-sm text-sm leading-6 text-muted">

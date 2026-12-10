@@ -7,12 +7,10 @@ export function GetStarted() {
   return (
     <Card className="p-6 sm:p-8">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-        <span
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"
+        <Library
+          className="size-6 shrink-0 text-primary"
           aria-hidden="true"
-        >
-          <Library className="size-5" />
-        </span>
+        />
         <div>
           <h2 className="text-base font-semibold text-ink">
             Set up your library

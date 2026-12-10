@@ -22,7 +22,7 @@ export function MemberForm({
   const editing = mode === "edit";
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form action={formAction} className="space-y-5" noValidate aria-busy={pending}>
       {editing && member ? (
         <input type="hidden" name="id" value={member.id} />
       ) : null}
@@ -36,7 +36,7 @@ export function MemberForm({
           label="Name"
           defaultValue={member?.name}
           error={fieldErrors.name}
-          placeholder="Ayesha Rahman"
+          placeholder="Ayesha Rahman…"
           autoComplete="name"
           maxLength={200}
           required
@@ -50,8 +50,10 @@ export function MemberForm({
           defaultValue={member?.member_code}
           error={fieldErrors.member_code}
           hint="Unique. Letters, numbers, and hyphens only."
-          placeholder="BN-2026-001"
+          placeholder="BN-2026-001…"
           autoComplete="off"
+          spellCheck={false}
+          autoCapitalize="characters"
           maxLength={20}
           required
         />
@@ -63,7 +65,7 @@ export function MemberForm({
           type="tel"
           defaultValue={member?.phone}
           error={fieldErrors.phone}
-          placeholder="01711000001"
+          placeholder="01711000001…"
           autoComplete="tel"
           maxLength={20}
           required
@@ -76,8 +78,9 @@ export function MemberForm({
           type="email"
           defaultValue={member?.email}
           error={fieldErrors.email}
-          placeholder="member@example.com"
+          placeholder="member@example.com…"
           autoComplete="email"
+          spellCheck={false}
           maxLength={200}
           required
           className="sm:col-span-2"
@@ -98,7 +101,7 @@ export function MemberForm({
             <Save className="size-4" aria-hidden="true" />
           )}
           {pending
-            ? "Saving..."
+            ? "Saving…"
             : editing
               ? "Save changes"
               : "Add member"}

@@ -49,7 +49,7 @@ export function ReturnBookButton({
           ) : (
             <RotateCcw className="size-4" aria-hidden="true" />
           )}
-          {pending ? "Returning..." : "Return"}
+          {pending ? "Returning…" : "Return"}
         </Button>
       </form>
       {state?.error ? (
