@@ -87,7 +87,7 @@ def render_inline(children: list[dict] | None, bold: bool = False) -> str:
         elif token_type == "em_close":
             is_italic = False
         elif token_type == "code_inline":
-            props = '<w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/></w:rPr>'
+            props = '<w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>'
             output.append(run_text(token.get("content", ""), props))
         elif token_type in {"softbreak", "hardbreak"}:
             output.append("<w:r><w:br/></w:r>")
@@ -164,8 +164,8 @@ def code_block(content: str, language: str = "") -> str:
         runs.append(run_text(line))
     props = '<w:pPr><w:pStyle w:val="CodeBlock"/><w:wordWrap w:val="true"/></w:pPr>'
     body = "".join(runs)
-    font = '<w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="20"/></w:rPr>'
-    body = body.replace("<w:r>", f"<w:r>{font}", 1)
+    font = '<w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>'
+    body = body.replace("<w:r>", f"<w:r>{font}")
     return f"<w:p>{props}{body}</w:p>"
 
 
@@ -349,7 +349,10 @@ class DocxRenderer:
             if token_type in {"html_block", "html_inline"}:
                 content = token.get("content", "").strip()
                 if content:
-                    self.blocks.append(paragraph(run_text(content), "BodyText"))
+                    if "page-break" in content:
+                        self.blocks.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
+                    else:
+                        self.blocks.append(paragraph(run_text(content), "BodyText"))
                 i += 1
                 continue
 

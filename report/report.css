@@ -131,3 +131,19 @@ hr {
   border-top: 0.5pt solid #a0a0a0;
   margin: 1.5em 0;
 }
+
+.sql-create {
+  font-size: 9pt;
+}
+
+.sql-create td:first-child {
+  width: 18%;
+}
+
+.sql-create pre {
+  font-family: "Courier New", monospace;
+  font-size: 9pt;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

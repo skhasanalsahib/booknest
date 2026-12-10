@@ -83,8 +83,9 @@ npm run start    # run the production build
   Never scatter raw hex values through components.
 - Every list needs a useful empty state and a loading state.
 - Keep forms labelled and keyboard accessible; preserve visible focus styles.
-- Theme: warm cream background, white rounded cards, deep brown/amber accent,
-  red only for overdue, amber "Issued" and teal "Returned" pills.
+- Theme: neutral `#f4f4f6` canvas, `#fafafa` surfaces, near-black text, and the
+  `#5850af` accent used sparingly (roughly 10% of the interface). Sora is for
+  headings and Inter for body/tagline text, with no other font families.
 - Enforce business rules in Postgres, not only in the UI.
 - Only the Supabase public key (anon or publishable) may reach the browser. Never
   expose the service-role key. The app accepts either env variable name.
@@ -102,7 +103,7 @@ npm run start    # run the production build
 
 - Phase 0: complete — plans, requirements, database, architecture, test cases,
   README, and environment example committed.
-- Phase 1: complete — warm theme and font, responsive app shell, Supabase
+- Phase 1: complete — neutral theme and fonts, responsive app shell, Supabase
   auth/proxy/login/logout, schema + RLS + RPCs + seed, and live dashboard counts.
 - Phase 2: complete — Books catalogue with search, add, edit, delete guard, copy
   counts, multiple authors, and the `002_book_copies.sql` trigger.

@@ -124,6 +124,7 @@ proxy.ts              Session refresh and auth redirects (Next.js 16)
 
 - [Requirements](docs/requirements.md)
 - [Database design](docs/database.md)
+- [Simple database CRUD guide](docs/database-crud-guide.md)
 - [Architecture](docs/architecture.md)
 - [Test cases](docs/test-cases.md)
 - [Supabase setup](docs/setup.md)
